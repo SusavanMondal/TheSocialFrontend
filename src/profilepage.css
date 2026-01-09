@@ -1,0 +1,869 @@
+/* ProfilePage.css */
+
+/* ============================================================
+   COLOR VARIABLES - Change colors easily
+   ============================================================ */
+:root {
+  /* Green Theme */
+  --primary-green: #10b981;
+  --primary-green-hover: #059669;
+  --primary-green-light: #d1fae5;
+  
+  /* Dark Theme Colors */
+  --bg-dark: #0f172a;
+  --bg-darker: #0a0f1e;
+  --bg-card: #1e293b;
+  
+  /* Text Colors */
+  --text-primary: #f8fafc;
+  --text-secondary: #94a3b8;
+  --text-muted: #64748b;
+  
+  /* Border & Other */
+  --border-color: #334155;
+  --danger-color: #ef4444;
+  --danger-hover: #dc2626;
+  
+  /* Shadows */
+  --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.3);
+  --shadow-md: 0 4px 16px rgba(0, 0, 0, 0.4);
+  --shadow-lg: 0 10px 40px rgba(0, 0, 0, 0.5);
+}
+
+/* ============================================================
+   RESET & BASE STYLES
+   ============================================================ */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen',
+    'Ubuntu', 'Cantarell', 'Helvetica Neue', sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  background-color: var(--bg-darker);
+  color: var(--text-primary);
+  line-height: 1.6;
+}
+
+/* ============================================================
+   PROFILE PAGE LAYOUT
+   ============================================================ */
+.profile-page {
+  min-height: 100vh;
+  background-color: var(--bg-dark);
+  padding-bottom: 60px;
+}
+
+/* ============================================================
+   COVER PHOTO SECTION
+   ============================================================ */
+.cover-section {
+  width: 100%;
+  position: relative;
+}
+
+.cover-photo {
+  width: 100%;
+  height: 200px;
+  background: linear-gradient(135deg, 
+    #f97316 0%, 
+    #06b6d4 25%, 
+    #a855f7 50%, 
+    #8b5cf6 75%, 
+    #6366f1 100%
+  );
+  background-size: cover;
+  background-position: center;
+  position: relative;
+}
+
+.cover-edit-controls {
+  position: absolute;
+  bottom: 16px;
+  right: 16px;
+  display: flex;
+  gap: 10px;
+}
+
+.cover-upload-btn,
+.cover-remove-btn {
+  background: rgba(0, 0, 0, 0.7);
+  backdrop-filter: blur(10px);
+  color: white;
+  border: none;
+  padding: 10px 18px;
+  border-radius: 25px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 600;
+  font-size: 14px;
+  transition: all 0.3s ease;
+}
+
+.cover-upload-btn:hover,
+.cover-remove-btn:hover {
+  background: rgba(0, 0, 0, 0.9);
+  transform: translateY(-2px);
+}
+
+.cover-remove-btn {
+  background: rgba(239, 68, 68, 0.9);
+}
+
+.cover-remove-btn:hover {
+  background: var(--danger-hover);
+}
+
+.cover-upload-btn input,
+.avatar-edit-btn input {
+  display: none;
+}
+
+/* ============================================================
+   PROFILE CONTAINER
+   ============================================================ */
+.profile-container {
+  max-width: 600px;
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+/* ============================================================
+   PROFILE TOP (Avatar + Buttons)
+   ============================================================ */
+.profile-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-top: -70px;
+  margin-bottom: 20px;
+  position: relative;
+}
+
+/* Avatar */
+.avatar-container {
+  position: relative;
+}
+
+.avatar {
+  width: 140px;
+  height: 140px;
+  border-radius: 50%;
+  border: 5px solid var(--bg-dark);
+  object-fit: cover;
+  background-color: var(--bg-card);
+  box-shadow: var(--shadow-md);
+}
+
+.avatar-edit-btn {
+  position: absolute;
+  bottom: 5px;
+  right: 5px;
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  background-color: var(--primary-green);
+  border: 4px solid var(--bg-dark);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.3s ease;
+  box-shadow: var(--shadow-sm);
+}
+
+.avatar-edit-btn:hover {
+  background-color: var(--primary-green-hover);
+  transform: scale(1.1);
+}
+
+/* ============================================================
+   ACTION BUTTONS
+   ============================================================ */
+.action-buttons {
+  display: flex;
+  gap: 10px;
+  margin-top: 80px;
+  flex-wrap: wrap;
+  align-items: center;
+}
+
+/* Icon Button (3 dots) */
+.btn-icon {
+  width: 40px;
+  height: 40px;
+  min-width: 40px;
+  border-radius: 50%;
+  border: 1px solid var(--border-color);
+  background: transparent;
+  color: var(--text-primary);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.2s ease;
+}
+
+.btn-icon:hover {
+  background-color: var(--bg-card);
+  border-color: var(--primary-green);
+}
+
+.btn-icon:active {
+  transform: scale(0.95);
+}
+
+/* Menu Dropdown */
+.menu-wrapper {
+  position: relative;
+}
+
+.dropdown-menu {
+  position: absolute;
+  top: 50px;
+  right: 0;
+  background: var(--bg-card);
+  border: 1px solid var(--border-color);
+  border-radius: 12px;
+  min-width: 200px;
+  box-shadow: var(--shadow-lg);
+  z-index: 1000;
+  overflow: hidden;
+  animation: dropdownSlide 0.2s ease;
+}
+
+@keyframes dropdownSlide {
+  from {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.menu-item {
+  width: 100%;
+  padding: 14px 18px;
+  background: none;
+  border: none;
+  color: var(--text-primary);
+  text-align: left;
+  cursor: pointer;
+  font-size: 14px;
+  font-weight: 500;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  transition: background 0.2s ease;
+}
+
+.menu-item:hover {
+  background: var(--bg-dark);
+}
+
+.menu-item.danger {
+  color: var(--danger-color);
+}
+
+.menu-item.danger:hover {
+  background: rgba(239, 68, 68, 0.1);
+}
+
+.menu-divider {
+  height: 1px;
+  background: var(--border-color);
+  margin: 6px 0;
+}
+
+/* Message Button */
+.btn-message {
+  padding: 10px 22px;
+  border-radius: 25px;
+  border: 1px solid var(--border-color);
+  background: transparent;
+  color: var(--text-primary);
+  font-weight: 600;
+  font-size: 14px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  white-space: nowrap;
+}
+
+.btn-message:hover {
+  background: var(--bg-card);
+  border-color: var(--primary-green);
+}
+
+.btn-message:active {
+  transform: scale(0.98);
+}
+
+/* Edit Button */
+.btn-edit {
+  padding: 10px 26px;
+  border-radius: 25px;
+  border: none;
+  background: var(--primary-green);
+  color: white;
+  font-weight: 600;
+  font-size: 14px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  white-space: nowrap;
+  box-shadow: 0 2px 8px rgba(16, 185, 129, 0.3);
+}
+
+.btn-edit:hover {
+  background: var(--primary-green-hover);
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(16, 185, 129, 0.4);
+}
+
+.btn-edit:active {
+  transform: translateY(0);
+}
+
+/* Follow/Following Button */
+.btn-follow {
+  padding: 10px 26px;
+  border-radius: 25px;
+  border: none;
+  background: var(--primary-green);
+  color: white;
+  font-weight: 600;
+  font-size: 14px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  white-space: nowrap;
+  box-shadow: 0 2px 8px rgba(16, 185, 129, 0.3);
+}
+
+.btn-follow:hover {
+  background: var(--primary-green-hover);
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(16, 185, 129, 0.4);
+}
+
+.btn-following {
+  padding: 10px 26px;
+  border-radius: 25px;
+  border: 1px solid var(--border-color);
+  background: var(--bg-card);
+  color: var(--text-primary);
+  font-weight: 600;
+  font-size: 14px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  white-space: nowrap;
+}
+
+.btn-following:hover {
+  background: rgba(239, 68, 68, 0.1);
+  border-color: var(--danger-color);
+  color: var(--danger-color);
+}
+
+/* Save and Cancel Buttons */
+.btn-save {
+  padding: 10px 26px;
+  border-radius: 25px;
+  border: none;
+  background: var(--primary-green);
+  color: white;
+  font-weight: 600;
+  font-size: 14px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  white-space: nowrap;
+  box-shadow: 0 2px 8px rgba(16, 185, 129, 0.3);
+}
+
+.btn-save:hover:not(:disabled) {
+  background: var(--primary-green-hover);
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(16, 185, 129, 0.4);
+}
+
+.btn-save:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.btn-cancel {
+  padding: 10px 22px;
+  border-radius: 25px;
+  border: 1px solid var(--border-color);
+  background: transparent;
+  color: var(--text-primary);
+  font-weight: 600;
+  font-size: 14px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  white-space: nowrap;
+}
+
+.btn-cancel:hover:not(:disabled) {
+  background: var(--bg-card);
+}
+
+.btn-cancel:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+/* ============================================================
+   PROFILE INFORMATION
+   ============================================================ */
+.profile-info {
+  padding: 16px 0;
+}
+
+.name {
+  font-size: 26px;
+  font-weight: 700;
+  margin-bottom: 4px;
+  line-height: 1.2;
+  color: var(--text-primary);
+}
+
+.username {
+  font-size: 15px;
+  color: var(--text-secondary);
+  margin-bottom: 18px;
+  font-weight: 400;
+}
+
+.bio {
+  font-size: 15px;
+  line-height: 1.6;
+  margin-bottom: 18px;
+  color: var(--text-primary);
+  white-space: pre-wrap;
+  word-wrap: break-word;
+}
+
+/* Form Groups (Edit Mode) */
+.form-group {
+  margin-bottom: 20px;
+  position: relative;
+}
+
+.form-group label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text-secondary);
+  margin-bottom: 8px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.input-field,
+.textarea-field {
+  width: 100%;
+  padding: 14px 16px;
+  background: var(--bg-card);
+  border: 2px solid var(--border-color);
+  border-radius: 12px;
+  color: var(--text-primary);
+  font-size: 15px;
+  font-family: inherit;
+  transition: all 0.2s ease;
+}
+
+.input-field:focus,
+.textarea-field:focus {
+  outline: none;
+  border-color: var(--primary-green);
+  box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.1);
+}
+
+.input-field::placeholder,
+.textarea-field::placeholder {
+  color: var(--text-muted);
+}
+
+.textarea-field {
+  resize: vertical;
+  min-height: 120px;
+  line-height: 1.6;
+}
+
+.input-field.small {
+  padding: 10px 14px;
+  font-size: 14px;
+}
+
+.char-count {
+  position: absolute;
+  bottom: -20px;
+  right: 4px;
+  font-size: 12px;
+  color: var(--text-muted);
+}
+
+/* ============================================================
+   META INFO (Location, Website, Join Date)
+   ============================================================ */
+.meta-info {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 18px;
+  margin-bottom: 18px;
+}
+
+.meta-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--text-secondary);
+  font-size: 14px;
+}
+
+.meta-item svg {
+  flex-shrink: 0;
+  opacity: 0.8;
+}
+
+.meta-item a {
+  color: var(--primary-green);
+  text-decoration: none;
+  transition: all 0.2s ease;
+}
+
+.meta-item a:hover {
+  text-decoration: underline;
+  color: var(--primary-green-hover);
+}
+
+/* ============================================================
+   STATS (Following/Followers)
+   ============================================================ */
+.stats {
+  display: flex;
+  gap: 24px;
+  margin-bottom: 28px;
+}
+
+.stat-item {
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 0;
+  display: flex;
+  gap: 6px;
+  align-items: baseline;
+  transition: opacity 0.2s ease;
+}
+
+.stat-item:hover {
+  opacity: 0.7;
+}
+
+.stat-item strong {
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+.stat-item span {
+  font-size: 16px;
+  color: var(--text-secondary);
+  font-weight: 400;
+}
+
+/* ============================================================
+   TABS
+   ============================================================ */
+.tabs {
+  display: flex;
+  border-bottom: 1px solid var(--border-color);
+  margin-bottom: 24px;
+}
+
+.tab {
+  flex: 1;
+  padding: 18px 16px;
+  background: none;
+  border: none;
+  color: var(--text-secondary);
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+  position: relative;
+  transition: all 0.2s ease;
+}
+
+.tab:hover {
+  background: rgba(16, 185, 129, 0.05);
+  color: var(--text-primary);
+}
+
+.tab.active {
+  color: var(--text-primary);
+}
+
+.tab.active::after {
+  content: '';
+  position: absolute;
+  bottom: -1px;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: var(--primary-green);
+  border-radius: 3px 3px 0 0;
+}
+
+/* ============================================================
+   TAB CONTENT
+   ============================================================ */
+.tab-content {
+  min-height: 400px;
+  padding: 30px 0;
+}
+
+.empty-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 80px 20px;
+  color: var(--text-muted);
+}
+
+.empty-state svg {
+  opacity: 0.2;
+  margin-bottom: 20px;
+}
+
+.empty-state p {
+  font-size: 16px;
+  font-weight: 500;
+}
+
+/* ============================================================
+   RESPONSIVE - TABLET (768px and below)
+   ============================================================ */
+@media (max-width: 768px) {
+  .cover-photo {
+    height: 150px;
+  }
+
+  .avatar {
+    width: 120px;
+    height: 120px;
+  }
+
+  .avatar-edit-btn {
+    width: 38px;
+    height: 38px;
+  }
+
+  .profile-top {
+    margin-top: -60px;
+  }
+
+  .action-buttons {
+    margin-top: 70px;
+    gap: 8px;
+  }
+
+  .name {
+    font-size: 24px;
+  }
+
+  .btn-message,
+  .btn-edit,
+  .btn-follow,
+  .btn-following,
+  .btn-save,
+  .btn-cancel {
+    padding: 9px 20px;
+    font-size: 13px;
+  }
+}
+
+/* ============================================================
+   RESPONSIVE - MOBILE (480px and below)
+   ============================================================ */
+@media (max-width: 480px) {
+  .profile-container {
+    padding: 0 16px;
+  }
+
+  .cover-photo {
+    height: 120px;
+  }
+
+  .cover-edit-controls {
+    bottom: 10px;
+    right: 10px;
+    flex-direction: column;
+    gap: 6px;
+  }
+
+  .cover-upload-btn,
+  .cover-remove-btn {
+    padding: 8px 14px;
+    font-size: 13px;
+  }
+
+  .avatar {
+    width: 100px;
+    height: 100px;
+    border: 4px solid var(--bg-dark);
+  }
+
+  .avatar-edit-btn {
+    width: 34px;
+    height: 34px;
+    border: 3px solid var(--bg-dark);
+  }
+
+  .avatar-edit-btn svg {
+    width: 16px;
+    height: 16px;
+  }
+
+  .profile-top {
+    margin-top: -50px;
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .action-buttons {
+    margin-top: 16px;
+    width: 100%;
+    gap: 8px;
+  }
+
+  .btn-icon {
+    order: 1;
+  }
+
+  .btn-message {
+    order: 2;
+    flex: 1;
+  }
+
+  .btn-edit,
+  .btn-follow,
+  .btn-following {
+    order: 3;
+    flex: 1;
+  }
+
+  .btn-save,
+  .btn-cancel {
+    flex: 1;
+  }
+
+  .name {
+    font-size: 22px;
+  }
+
+  .username {
+    font-size: 14px;
+  }
+
+  .bio {
+    font-size: 14px;
+  }
+
+  .meta-info {
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .stats {
+    gap: 20px;
+  }
+
+  .stat-item strong,
+  .stat-item span {
+    font-size: 15px;
+  }
+
+  .tab {
+    padding: 16px 8px;
+    font-size: 14px;
+  }
+
+  .dropdown-menu {
+    right: auto;
+    left: 0;
+  }
+
+  .empty-state {
+    padding: 60px 16px;
+  }
+
+  .empty-state svg {
+    width: 48px;
+    height: 48px;
+  }
+
+  .empty-state p {
+    font-size: 14px;
+  }
+}
+
+/* ============================================================
+   RESPONSIVE - LARGE DESKTOP (1200px and above)
+   ============================================================ */
+@media (min-width: 1200px) {
+  .profile-container {
+    max-width: 700px;
+  }
+
+  .cover-photo {
+    height: 240px;
+  }
+
+  .avatar {
+    width: 160px;
+    height: 160px;
+  }
+
+  .avatar-edit-btn {
+    width: 48px;
+    height: 48px;
+  }
+
+  .profile-top {
+    margin-top: -80px;
+  }
+
+  .action-buttons {
+    margin-top: 90px;
+  }
+
+  .name {
+    font-size: 28px;
+  }
+}
+
+/* ============================================================
+   PRINT STYLES (Optional)
+   ============================================================ */
+@media print {
+  .action-buttons,
+  .tabs,
+  .tab-content {
+    display: none;
+  }
+
+  .cover-photo {
+    height: 150px;
+  }
+}

@@ -4,12 +4,18 @@ import viteLogo from '/vite.svg'
 import './App.css'
 import TheSocialAuth from './auth'
 
+import { Route } from 'lucide-react'
+import ProfilePage from './profile'
 function App() {
   const [count, setCount] = useState(0)
 
   return (
     <>
-     <TheSocialAuth></TheSocialAuth>
+     {/* <TheSocialAuth></TheSocialAuth> */}
+
+<ProfilePage></ProfilePage>
+
+    
     </>
   )
 }
